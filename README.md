@@ -41,6 +41,7 @@
 ### 时序与工程实践
 
 * [FPGA 端口静态时序分析](./FPGA/FPGA_IO_Timing_Analysis/FPGA_IO_Timing_Analysis.md)
+* [Xilinx IODelay 级联](./FPGA/Xilinx_IODelay_Cascade/Xilinx_IODelay_Cascade.md)
 
 ---
 
