@@ -151,7 +151,11 @@ Jetson 驱动通过 Linux DMA API 分配或映射接收缓存，并取得设备�
 
 Jetson 通过 BAR 将 DMA 地址及必要的长度等参数写入自定义配置寄存器，再写门铃寄存器通知 PS。PS 通过轮询门铃状态，或通过设计中已接入的中断逻辑处理请求。
 
-PS 通过 `S_AXI_CTL` 更新 PCIe 桥的出站窗口基址。完成 Translation 地址配置后，PS 通过约定的就绪状态告知 Jetson，再使能 PL 侧 DMA，开始数据传输。
+PS 通过 `S_AXI_CTL` 设置 PCIe 桥的出站地址转换基址，并读回寄存器核对。核对无误后，PS 通过约定的就绪状态通知 Jetson。Jetson 确认映射就绪后，再设置 PL 侧 DMA 的运行位，启动报文传输。
+
+<p align="center">
+  <a href="./Images/PCIe_DMA_Start_Sequence.png"><img src="./Images/PCIe_DMA_Start_Sequence.png" alt="Jetson 下发地址并置门铃，PS 配置并读回 PCIe 桥的转换基址，Jetson 确认映射就绪后启动 PL DMA，将报文写入 Jetson DDR" width="1000"></a>
+</p>
 
 若后续需要切换地址，应先停止相关 DMA 并等待在途访问结束，避免一笔传输跨越两套映射。
 
